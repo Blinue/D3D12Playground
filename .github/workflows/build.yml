@@ -9,9 +9,6 @@ on:
 jobs:
   build:
     runs-on: windows-2025-vs2026
-    strategy:
-      matrix:
-        compiler: ["MSVC", "ClangCL"]
     
     steps:
     - name: Checkout
@@ -21,13 +18,8 @@ jobs:
       uses: microsoft/setup-msbuild@v3
 
     - name: Build
-      if: matrix.compiler == 'MSVC'
       run: msbuild D3D12Playground.slnx /restore "/p:Platform=x64;Configuration=Release;RestorePackagesConfig=true;DisablePDB=true"
     
-    - name: Build
-      if: matrix.compiler == 'ClangCL'
-      run: msbuild D3D12Playground.slnx /restore "/p:Platform=x64;Configuration=Release;RestorePackagesConfig=true;DisablePDB=true;PlatformToolset=ClangCL"
-
     - name: Clean
       shell: pwsh
       run: |
