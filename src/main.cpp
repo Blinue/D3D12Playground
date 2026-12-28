@@ -15,8 +15,8 @@
 //      部署的 d3d10warp.dll
 // 
 // 随程序部署 WARP 的前提是我们可以控制 d3d10warp.dll 的加载时机，如果这无法做到，使
-// 用系统的 WARP 也没问题。但 Debug 配置下最好使用最新的 WARP，否则在旧版本 Windows
-// 上可能会崩溃。
+// 用系统的 WARP 也没问题。但 Debug 配置下最好使用最新的 WARP，旧版本 WARP 存在 bug，
+// Debug 配置下会崩溃。
 extern "C" {
 	__declspec(dllexport) extern const UINT D3D12SDKVersion = D3D12_SDK_VERSION;
 	__declspec(dllexport) extern const char* D3D12SDKPath = ".\\D3D12\\";
